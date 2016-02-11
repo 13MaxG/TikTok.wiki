@@ -12,21 +12,21 @@ Każdy test może zwrócić komentarz użytkownikowi:
 `Print["(COMMENT:Tutaj jakaś wiadomość:COMMENT)"]`;
 
 Aby zabezpieczyć metody i zmienne testujące przed ingerencją użytkownika należy dopisać do nich TIK
-`TestTIK[x_]:=If[Mod[f[x],2]==0, Print["ACC:YES"], PRINT["ACC:_NO"]];`
+`TestTIK[x_]:=If[Mod[f[x],2]==0, Print["ACC:YES"], Print["ACC:_NO"]];`
 
 Ponieważ:
 ```
 (* poprawnie f[x_] := 2 x *)
 f[x_] :=  Test[y_] := Print["LOL"]; (* złośliwie *)
 
-Test[x_] := If[Mod[f[x], 2] == 0, Print["ACC:YES"], PRINT["ACC:_NO"]]
+Test[x_] := If[Mod[f[x], 2] == 0, Print["ACC:YES"], Print["ACC:_NO"]]
 
 Test[1]
 Test[2]
 ```
 Daje wynik 
 ```
-If[Mod[Null, 2] == 0, Print["ACC:YES"], PRINT["ACC:_NO"]]
+If[Mod[Null, 2] == 0, Print["ACC:YES"], Print["ACC:_NO"]]
 LOL
 ```
 
