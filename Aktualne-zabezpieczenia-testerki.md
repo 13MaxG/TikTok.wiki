@@ -26,6 +26,7 @@ Taka sytuacja może się zdarzyć jeżeli użytkownik użyje polecenia `Exit[]`
 ### Zabezpieczanie funkcji i zmiennych testujących
 Testy nie są jawne dla użytkowników, ale gdyby znali nazwy funkcji testujących mogli by je podmienić. Dopisując TIK do nazwy funkcji testerka nada jej losową nazwę podczas wykonywania.
 
+W szczególności trzeba tego używać jeżeli piszemy pętle iterująca no po `i`, a użytkownik napiszę funkcję która też ma zmienną `i`, której nie zaznaczy w Module. Powinno być `iTIK`.
 
 Przykład, mamy funkcje testującą
 ```
