@@ -84,3 +84,7 @@ sudo git pull
 sudo chown -R www-data:www-data ./TikTok/
 ```
 Jeżeli update modyfikował ` TikTok/settings.py` to trzeba poprawić `PRODUCTION`
+
+
+### Email
+Wystarczy `sendmail`. W settings.py można skonfigurować ustawienia wysyłania. (tak jak w django)
