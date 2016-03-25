@@ -87,4 +87,11 @@ Jeżeli update modyfikował ` TikTok/settings.py` to trzeba poprawić `PRODUCTIO
 
 
 ### Email
-Wystarczy `sendmail`. W settings.py można skonfigurować ustawienia wysyłania. (tak jak w django)
+W settings.py 
+
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_USE_TLS = True
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_HOST_USER = 'USER'
+EMAIL_HOST_PASSWORD = 'PASS'
